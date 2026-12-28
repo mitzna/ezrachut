@@ -2,9 +2,7 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{db}/documents {
     function asaf() {
-      return request.auth != null
-        && request.auth.token.email == 'mitzna@gmail.com'
-        && request.auth.token.email_verified == true;
+      return request.auth != null && request.auth.uid == 'o0iMbwwqrHhjrvRZRQaZuqvSQqZ2';
     }
     function mine() {
       return request.auth != null && request.resource.data.uid == request.auth.uid;
