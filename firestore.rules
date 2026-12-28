@@ -1,0 +1,45 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function asaf() {
+      return request.auth != null
+        && request.auth.token.email == 'mitzna@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+    function mine() {
+      return request.auth != null && request.resource.data.uid == request.auth.uid;
+    }
+    function kita(c) {
+      return c in ['יא 6', 'יא 7', 'יא 9', 'יב 2', 'יב 5', 'יב 9'];
+    }
+    match /app/{d} {
+      allow get: if true;
+      allow write: if asaf();
+    }
+    match /img/{d} {
+      allow get: if true;
+      allow write: if asaf();
+    }
+    match /likes/{id} {
+      allow read: if true;
+      allow create, update: if mine()
+        && request.resource.data.keys().hasOnly(['p', 'cl', 'uid'])
+        && request.resource.data.p is string && request.resource.data.p.size() < 60
+        && kita(request.resource.data.cl)
+        && id == request.resource.data.p + '_' + request.auth.uid;
+      allow delete: if asaf() || (request.auth != null && id.matches('.*_' + request.auth.uid));
+    }
+    match /comments/{id} {
+      allow read: if asaf() || (request.auth != null && resource.data.uid == request.auth.uid);
+      allow create: if asaf() || (mine()
+        && request.resource.data.keys().hasOnly(['p', 'n', 'cl', 'text', 'uid', 'show', 'at'])
+        && request.resource.data.show == false
+        && request.resource.data.at == request.time
+        && request.resource.data.p is string && request.resource.data.p.size() < 60
+        && request.resource.data.n is string && request.resource.data.n.size() > 0 && request.resource.data.n.size() <= 60
+        && request.resource.data.text is string && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 300
+        && kita(request.resource.data.cl));
+      allow update, delete: if asaf();
+    }
+  }
+}
