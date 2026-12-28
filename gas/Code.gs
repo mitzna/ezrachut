@@ -63,7 +63,7 @@ function send_() {
   } finally { lock.releaseLock(); }
 }
 
-// יומיים לפני מבחן, ב-14:00. מבחן ביום שני: ביום שישי
+// יומיים לפני מבחן או הגשה של עבודה (due), ב-14:00. ביום שני: ביום שישי
 function remind_() {
   const now = new Date(), day = Utilities.formatDate(now, TZ, 'yyyy-MM-dd'), pr = PropertiesService.getScriptProperties();
   if (+Utilities.formatDate(now, TZ, 'H') < 14 || !open_(now) || pr.getProperty('rem') === day) return;
@@ -71,7 +71,10 @@ function remind_() {
   const fri = Utilities.formatDate(now, TZ, 'u') === '5', diff = d => Math.round((new Date(d + 'T12:00:00Z') - new Date(day + 'T12:00:00Z')) / 864e5);
   const ex = (appDoc_('sched') || []).filter(x => diff(x.date) === 2 || fri && diff(x.date) === 3); if (!ex.length) return;
   const devs = devices_(), D = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'];
-  ex.forEach(x => push_(devs.filter(d => d.e && x.cl.indexOf(d.cl) >= 0), { title: x.title + ' ביום ' + D[new Date(x.date + 'T12:00:00Z').getUTCDay()], body: (x.time ? 'בשעה ' + x.time + '. ' : '') + 'אפשר לתרגל באפליקציה.', url: '#practice', tag: 'ex' + x.id }));
+  ex.forEach(x => { const on = 'ביום ' + D[new Date(x.date + 'T12:00:00Z').getUTCDay()], to = devs.filter(d => d.e && x.cl.indexOf(d.cl) >= 0);
+    if (x.due) return push_(to, { title: 'הגשה ' + on + ': ' + x.title, body: 'העבודה המבוקרת.' + (x.time ? ' עד השעה ' + x.time + '.' : '') + ' כל הפרטים באפליקציה.', url: '#work', tag: 'du' + x.id });
+    push_(to, { title: x.title + ' ' + on, body: (x.time ? 'בשעה ' + x.time + '. ' : '') + 'אפשר לתרגל באפליקציה.', url: '#practice', tag: 'ex' + x.id });
+  });
 }
 
 function tick() { try { remind_(); } finally { send_(); } }
