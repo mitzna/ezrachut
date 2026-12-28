@@ -33,18 +33,23 @@ a{color:var(--b)}button,input,select,textarea{font:inherit;color:inherit}button{
 <script>(()=>{const s=document.getElementById('sp');let k=/^#admin/.test(location.hash);try{k=k||sessionStorage.ez_sp;sessionStorage.ez_sp=1}catch{}if(k)return s.remove();s.onclick=()=>s.remove();s.addEventListener('animationend',v=>v.target===s&&s.remove());setTimeout(()=>s.remove(),2500)})()</script>
 
 <style>
-#pick{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--side);overflow-y:auto;color:var(--ink)}
-#pick .in{padding:calc(20px + env(safe-area-inset-top,0px)) 22px 16px;width:100%;max-width:720px;margin:auto}#pick h1{font-size:clamp(33px,9.4vw,46px);font-weight:700;letter-spacing:-.025em}
-#pick h1{outline:0}#s1{flex:1;display:flex;flex-direction:column}#pick label{margin:26px 0 10px;font-size:22px}#pick input{width:100%;min-height:58px;border:2px solid transparent;border-radius:99px;background:var(--bg);padding:8px 24px;font-size:19px}#s1 .btn{min-height:56px;margin-top:12px;font-size:18px}#bk{text-align:center}#plate{flex:1;min-height:170px;margin-top:20px;border-radius:30px;overflow:hidden;background:#2036e6}#plate svg{display:block;width:100%;height:100%}#plate svg text{font-family:inherit}#s2{flex:none}#s2 h1{font-size:clamp(28px,8vw,40px);line-height:1.15}#pick [hidden]{display:none!important}
-#pick input[aria-invalid=true]{border-color:#e2402a}#pe{color:light-dark(#b3200f,#ff9d8f);font-size:15px;font-weight:500;padding:6px 22px 0}#pick h2{font-size:16px;margin:16px 0 0}
-#slips{flex:1 0 330px;display:grid;grid-template:repeat(3,minmax(0,1fr))/repeat(2,minmax(0,1fr));grid-auto-flow:column;gap:10px;padding:0 12px calc(12px + env(safe-area-inset-bottom,0px));transition:opacity .25s}
-#slips button{border-radius:30px;position:relative;overflow:hidden;border:0;padding:0;text-align:start;container-type:size;background:var(--c);color:var(--t)}
-#slips small{position:absolute;top:14px;inset-inline-start:18px;font-size:20px;font-weight:600}
-#slips i{position:absolute;inset-inline-end:4cqw;bottom:-.17em;font-style:normal;font-weight:700;font-size:min(128cqh,112cqw);line-height:1;letter-spacing:-.05em;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-#slips button:hover i{transform:translateY(-5%)}
-#zoom{position:fixed;z-index:9;display:grid;place-items:center;font-weight:700;font-size:min(46vw,300px);letter-spacing:-.05em;border-radius:30px;transition:inset .38s cubic-bezier(.7,0,.2,1)}#zoom span{animation:zi .3s .14s both}@keyframes zi{from{opacity:0;transform:scale(.8)}}
+#pick{position:fixed;inset:0;display:flex;background:var(--side);color:var(--ink);overflow-y:auto}#pick [hidden]{display:none!important}
+#s1{width:100%;max-width:420px;margin:auto;padding:calc(20px + env(safe-area-inset-top,0px)) 22px calc(20px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column}
+#lg{display:block;width:92px;margin:0 auto;overflow:visible}#lg path{fill:none;stroke-linecap:round;stroke-width:74}#lg .t path{stroke:light-dark(#fff,#2b2937)}#lg path:nth-child(3){stroke-width:80}
+#lg .c path{stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset .38s cubic-bezier(.3,.7,.3,1),opacity .01s .37s}#lg .c .on{stroke-dashoffset:0;opacity:1;transition:stroke-dashoffset .38s cubic-bezier(.3,.7,.3,1),opacity .01s}
+#pick h1{font-size:30px;font-weight:700;letter-spacing:-.02em;text-align:center;margin:12px 0 26px;outline:0}
+#pick .q{display:block;padding:0;font-size:19px;font-weight:600;line-height:1.3;margin:0 0 10px}
+#pn{width:100%;min-height:58px;border:2px solid transparent;border-radius:20px;background:var(--bg);padding:8px 20px;font-size:19px}#pn:focus{outline:0;border-color:var(--bb)}
+#pick .sm{font-size:14px;line-height:1.4;margin:8px 2px 24px}
+#pick fieldset{border:0;padding:0;margin:0 0 20px}#slips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#slips label{margin:0;position:relative;display:grid;place-items:center;min-height:58px;border-radius:20px;background:var(--bg);font-size:20px;font-weight:600;cursor:pointer;transition:background .18s,color .18s,transform .18s}#slips label:active{transform:scale(.96)}
+#slips input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}#slips label:has(:checked){background:#e8394a;color:#fff}#slips label:has(:focus-visible){outline:2px solid var(--bb);outline-offset:2px}
+#s1 .btn{min-height:58px;font-size:19px;border-radius:20px;border-color:transparent;transition:background .2s,color .2s}#s1:not(.rd) .btn{background:light-dark(#d6d1ea,#23212e);color:light-dark(#4d4963,#a5a5ae)}
+#pn[aria-invalid=true]{border-color:#e2402a}#pe{color:light-dark(#b3200f,#ff9d8f);font-size:15px;font-weight:500;margin:0 2px 12px}#bk{text-align:center;margin-top:6px}
+@media(max-height:620px){#lg{width:64px}#pick h1{font-size:26px;margin:8px 0 16px}#pick .sm{margin-bottom:16px}}
+#sp.fly{animation:none}#sp.go{pointer-events:none;background:none}
 </style>
-<section id="pick" hidden><form class="in" id="s1"><h1>אזרחות עם אסף</h1><label for="pn">איך קוראים לך?</label><input id="pn" maxlength="40" autocomplete="name" enterkeyhint="next" placeholder="שם פרטי ושם משפחה" aria-describedby="pe"><p id="pe" role="alert" hidden>צריך לכתוב שם כדי להמשיך.</p><button class="btn">להמשיך</button><button type="button" class="lnk" id="bk" hidden>חזרה בלי לשנות</button><div id="plate" aria-hidden="true"></div></form><div class="in" id="s2"><h1 id="hi" tabindex="-1"></h1><button type="button" class="lnk" id="b1"></button></div><div id="slips"></div></section>
+<section id="pick" hidden><form id="s1" novalidate><svg id="lg" viewBox="100 76 312 360" aria-hidden="true"><g class="t"><path pathLength="1" d="M144 394v-62c0-46 22-72 62-92"/><path pathLength="1" d="M368 118v62c0 46-22 72-62 92"/><path pathLength="1" d="M146 124L366 390"/></g><g class="c"><path pathLength="1" id="l1" d="M144 394v-62c0-46 22-72 62-92" stroke="#1f33e8"/><path pathLength="1" id="l2" d="M368 118v62c0 46-22 72-62 92" stroke="#e8394a"/><path pathLength="1" id="l3" d="M146 124L366 390" stroke="var(--ink)"/></g></svg><h1 id="hi" tabindex="-1">אזרחות עם אסף</h1><label class="q" for="pn">איך קוראים לך?</label><input id="pn" maxlength="40" autocomplete="name" enterkeyhint="done" placeholder="שם פרטי ושם משפחה" aria-describedby="pd"><p class="sm" id="pd">תלמידים אחרים יראו רק את השם הפרטי והכיתה.</p><fieldset><legend class="q">באיזו כיתה?</legend><div id="slips"></div></fieldset><p id="pe" role="alert" hidden></p><button class="btn">להיכנס</button><button type="button" class="lnk" id="bk" hidden>חזרה בלי לשנות</button></form></section>
 
 <style>
 #app{padding-block:54px 74px}
@@ -396,20 +401,27 @@ function adm(k=''){if(LIVE&&!(adOK&&ready))return gate();if(!Object.hasOwn(AD,k)
 
 const TAB=[['home','בית'],['learn','ללמוד'],['practice','לתרגל'],['mine','הכיתה']],PAR={inbox:'',field:'mine',saved:'mine',post:'home',topic:'learn',quiz:'practice',events:'practice',know:'practice',review:'practice',missed:'mine',work:'mine',admin:''};
 let fp=0,lastY=0,cur='';addEventListener('scroll',()=>{if(cur==='home'&&location.hash.slice(1).split('-')[0].replace('home','')==='')lastY=scrollY},{passive:true});const put=h=>{V.innerHTML=h;scrollTo(0,0);late=false;if(F)hearts()};
-function route(){const ad=/^#admin/.test(location.hash),ok=ad||cls&&me;document.body.classList.toggle('adm',ad);document.title=ad?'ניהול, אזרחות עם אסף':'אזרחות עם אסף';$('pick').hidden=!!ok;$('app').hidden=!ok;if(!ok)return step(1);
+function route(){const ad=/^#admin/.test(location.hash),ok=ad||cls&&me;document.body.classList.toggle('adm',ad);document.title=ad?'ניהול, אזרחות עם אסף':'אזרחות עם אסף';$('pick').hidden=!!ok;$('app').hidden=!ok;if(!ok)return step();
  const [n,i]=(location.hash.slice(1)||'home').split('-'),p=Object.hasOwn(P,n)?n:'home';
  if(cur==='home')fp=lastY;cur=p;$('app').classList.toggle('f',p==='home'||p==='post');document.querySelectorAll('dialog[open]').forEach(x=>x.close());$('cb').textContent=first()+', '+(cls||'').replace(' ','');$('cb').setAttribute('aria-label',$('cb').textContent+'. לשינוי השם או הכיתה');put(P[p](p==='post'||p==='admin'?i:i===undefined?undefined:+i));if(p==='home')scrollTo(0,fp);if(p==='admin'){pv();V.querySelector('nav .on')?.scrollIntoView({block:'nearest',inline:'center'});return}const t=PAR[p]??p;bell();$('tabs').firstChild.innerHTML=TAB.map(a=>`<a href="#${a[0]}" ${a[0]===t?'class="on" aria-current="page"':''}>${a[1]}</a>`).join('')}
-const CC=[['#2036e6','#fff'],['#f7d6dd','#111113'],['#fff','#111113'],['#c6bcf7','#111113'],['#111113','#fff'],['#ff5a3c','#111113']];
-$('slips').innerHTML=CL.map((c,i)=>`<button data-c="${c}" aria-label="${c.replace(' ','')}" style="--c:${CC[i][0]};--t:${CC[i][1]}"><small>${c.split(' ')[0]}</small><i>${c.split(' ')[1]}</i></button>`).join('');
-$('slips').onclick=v=>{const b=v.target.closest('[data-c]');if(!b||$('zoom'))return;const go=()=>{$('zoom')?.remove();cls=b.dataset.c;was=null;set('cls',cls);fp=lastY=0;if(location.hash&&location.hash!=='#home')location.hash='home';else route()};
- if(matchMedia('(prefers-reduced-motion:reduce)').matches)return go();
- const q=b.getBoundingClientRect(),z=document.createElement('div');z.id='zoom';z.style.cssText=`inset:${q.top}px ${innerWidth-q.right}px ${innerHeight-q.bottom}px ${q.left}px;background:${b.style.getPropertyValue('--c')};color:${b.style.getPropertyValue('--t')}`;z.innerHTML=`<span>${b.dataset.c.replace(' ','')}</span>`;$('pick').append(z);z.offsetWidth;z.style.inset='0';setTimeout(go,720)};
+$('slips').innerHTML=CL.map(c=>`<label><input type="radio" name="kl" value="${c}">${c.replace(' ','')}</label>`).join('');
 const first=()=>me.split(' ')[0];let was=null;
-const step=n=>{$('s1').hidden=n!==1;$('s2').hidden=$('slips').hidden=n!==2;$('bk').hidden=!was;if(n===1){$('pn').value=me;plate()}else{$('hi').textContent=`היי ${first()}, באיזו כיתה?`;$('b1').textContent=`זה לא השם שלך? לתיקון`;$('hi').focus()}$('pick').scrollTop=0};
-const plate=()=>{$('plate').innerHTML=`<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid meet">${R(66,66,280,140,'#0003',14)}${R(58,56,280,140,'#fff',14)}<circle cx="78" cy="76" r="5" fill="#c9c9d4"/><circle cx="318" cy="76" r="5" fill="#c9c9d4"/>${tx(198,140,fit($('pn').value.trim().split(' ')[0]||'השם שלך',50,230),$('pn').value.trim().split(' ')[0]||'השם שלך','middle',$('pn').value.trim()?'#111113':'#b5b5be',700)}</svg>`};
-$('pn').oninput=()=>{$('pn').removeAttribute('aria-invalid');$('pe').hidden=true;plate()};
-$('s1').onsubmit=v=>{v.preventDefault();const n=$('pn').value.trim().replace(/\s+/g,' ');if(!n){$('pn').setAttribute('aria-invalid','true');$('pe').hidden=false;return $('pn').focus()}me=n;set('name',me);$('pn').blur();step(2)};
-$('b1').onclick=()=>step(1);$('bk').onclick=()=>{cls=was;was=null;route()};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,pk=()=>$('slips').querySelector(':checked')?.value;
+// שלוש הקורות של הלוגו: כחולה לשם, אדומה לכיתה, שחורה בכניסה
+const lit=()=>{const n=$('pn').value.trim().length>1,c=pk();$('l1').classList.toggle('on',n);$('l2').classList.toggle('on',!!c);$('l3').classList.remove('on');$('s1').classList.toggle('rd',!!(n&&c))};
+const step=()=>{$('bk').hidden=!was;$('pn').value=me;$('pe').hidden=true;$('pn').removeAttribute('aria-invalid');document.querySelectorAll('#slips input').forEach(x=>x.checked=x.value===was);$('s1').querySelector('.btn').textContent=was?'לשמור':'להיכנס';lit();$('pick').scrollTop=0};
+$('s1').oninput=()=>{$('pn').removeAttribute('aria-invalid');$('pe').hidden=true;lit()};
+$('slips').onclick=()=>$('pn').blur();
+$('pn').onkeydown=v=>{if(v.key==='Enter'&&!pk()){v.preventDefault();$('pn').blur()}};
+let ent=0;
+$('s1').onsubmit=v=>{v.preventDefault();if(ent)return;const n=$('pn').value.trim().replace(/\s+/g,' '),c=pk(),bad=t=>{$('pe').textContent=t;$('pe').hidden=false};
+ if(!n){bad('צריך לכתוב שם כדי להיכנס.');$('pn').setAttribute('aria-invalid','true');return $('pn').focus()}if(!c)return bad('צריך לבחור כיתה כדי להיכנס.');
+ $('pn').blur();$('l3').classList.add('on');ent=1;setTimeout(()=>{ent=0;me=n;set('name',me);cls=c;was=null;set('cls',cls);fp=lastY=0;if(location.hash&&location.hash!=='#home')location.hash='home';else route()},calm?0:480)};
+$('bk').onclick=()=>{cls=was;was=null;route()};
+// הלוגו מהפתיחה נוחת במקומו במסך הכניסה, ואז מתרוקן ומחכה לתלמיד
+const land=()=>{const p=$('sp');if(!p||$('pick').hidden||calm)return;const L=['l1','l2','l3'].map($);p.classList.add('fly');setTimeout(()=>{if(!p.isConnected)return lit();const g=(a,b)=>{const x=a.getBoundingClientRect(),y=b.getBoundingClientRect(),k=y.width/x.width;return a.animate([{},{transform:`translate(${y.left+y.width/2-x.left-x.width/2}px,${y.top+y.height/2-x.top-x.height/2}px) scale(${k})`}],{duration:420,easing:'cubic-bezier(.6,0,.2,1)',fill:'forwards'})};
+ const h=$('hi'),r=document.createRange();r.selectNodeContents(h);$('lg').style.visibility=h.style.visibility='hidden';p.classList.add('go');$('s1').animate([{opacity:0},{opacity:1}],{duration:260,delay:240,fill:'backwards'});
+ g(p.querySelector('b'),r);g(p.querySelector('svg'),$('lg'));setTimeout(()=>{$('lg').style.visibility=h.style.visibility='';$('lg').style.transition='none';L.forEach(x=>{x.style.transition='none';x.classList.add('on')});$('lg').getBoundingClientRect();p.remove();requestAnimationFrame(()=>{L.forEach(x=>x.style.transition='');setTimeout(lit,120)})},430)},1100)};
 $('cb').onclick=()=>A.change();
 V.onchange=v=>{const f=v.target.id==='pic'&&v.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{const k=Math.min(1,1080/im.width),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);let q=.8;do{d.img=c.toDataURL('image/jpeg',q);q-=.15}while(d.img.length>9e5&&q>.1);URL.revokeObjectURL(im.src);re()};im.onerror=()=>$('err').textContent='לא הצלחתי לקרוא את התמונה. נסו JPG או PNG.';im.src=URL.createObjectURL(f)};
 const mark=(q,ok)=>{miss=miss.filter(x=>x!==q.id);done=done.filter(x=>x!==q.id);(ok?done:miss).push(q.id);set('miss',miss);set('done',done)};
@@ -483,5 +495,5 @@ if(LIVE){const x=document.createElement('script');x.src='fb.js?2';x.onload=()=>{
  content(c,cache){if(!c&&cache)return;const j=JSON.stringify(c||{});if(ready&&(j===conJ||pt))return;conJ=j;c=c||{};posts=c.posts||[];gone=c.gone||[];pin=c.pin||'';room=c.room||{};ph=c.ph||{};pics();const o=adOK;adOK=false;SHR.forEach(k=>set(k,{posts,gone,pin,room,ph}[k]));adOK=o;if(!cache)ready=true;fresh()},
  pub(c,cache){if(!c&&cache)return;pubC=c||{};if(!cache||!pubJ)pubJ=JSON.stringify(pubC);if(!adOK){mix();fresh()}},
  user(u,a){user=u;adOK=a;own=[];if(!a)mix();if(onAd())route()},own(l){own=l;mix();fresh()},every(l,cache){if(!cache)every(l)},err(){}});if(V.querySelector('.ig'))hearts()};x.onerror=()=>{if(onAd()){user=null;route()}};document.head.append(x)}
-addEventListener('hashchange',route);route();
+addEventListener('hashchange',route);route();land();
 }</script></body></html>
