@@ -20,6 +20,10 @@ function devices_() {
   return l;
 }
 
+// למי ההודעה מיועדת: לפי כיתה, או חברי הקבוצה "אזרחות פרטית" (g). מי שלא בכיתה רגילה רשום כ"יא"
+const GR = 'פרטית', for_ = (d, cl) => cl.indexOf(d.cl) >= 0 || !!d.g && cl.indexOf(GR) >= 0;
+const wide_ = (d, cl) => for_(d, cl) || d.cl === 'יא' && ['יא 6', 'יא 7', 'יא 9'].every(c => cl.indexOf(c) >= 0);
+
 // 8:00 עד 20:00, ולא משישי ב-16:00 עד ראשון ב-8:00
 function open_(d) {
   const h = +Utilities.formatDate(d, TZ, 'H'), w = +Utilities.formatDate(d, TZ, 'u');
@@ -52,7 +56,7 @@ function send_() {
       let to = [];
       if (Date.now() - new Date(m.at).getTime() < 72 * 36e5) {
         if (m.k === 'r') to = devs.filter(d => d.r && d._n.split('/').pop() === m.uid);
-        else { live = live || (appDoc_('content') || {}).posts || []; if (live.some(p => p.id === m.ref)) to = devs.filter(d => d.m && m.cl.indexOf(d.cl) >= 0); }
+        else { live = live || (appDoc_('content') || {}).posts || []; if (live.some(p => p.id === m.ref)) to = devs.filter(d => d.m && wide_(d, m.cl)); }
       }
       // מסמנים לפני השליחה, כדי שתקלה באמצע לא תשלח פעמיים
       api_('https://firestore.googleapis.com/v1/' + m._n + '?updateMask.fieldPaths=done', 'patch', { fields: { done: { booleanValue: true } } });
@@ -71,7 +75,7 @@ function remind_() {
   const fri = Utilities.formatDate(now, TZ, 'u') === '5', diff = d => Math.round((new Date(d + 'T12:00:00Z') - new Date(day + 'T12:00:00Z')) / 864e5);
   const ex = (appDoc_('sched') || []).filter(x => diff(x.date) === 2 || fri && diff(x.date) === 3); if (!ex.length) return;
   const devs = devices_(), D = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'];
-  ex.forEach(x => { const on = 'ביום ' + D[new Date(x.date + 'T12:00:00Z').getUTCDay()], to = devs.filter(d => d.e && x.cl.indexOf(d.cl) >= 0);
+  ex.forEach(x => { const on = 'ביום ' + D[new Date(x.date + 'T12:00:00Z').getUTCDay()], to = devs.filter(d => d.e && for_(d, x.cl));
     if (x.due) return push_(to, { title: 'הגשה ' + on + ': ' + x.title, body: 'העבודה המבוקרת.' + (x.time ? ' עד השעה ' + x.time + '.' : '') + ' כל הפרטים באפליקציה.', url: '#work', tag: 'du' + x.id });
     push_(to, { title: x.title + ' ' + on, body: (x.time ? 'בשעה ' + x.time + '. ' : '') + 'אפשר לתרגל באפליקציה.', url: '#practice', tag: 'ex' + x.id });
   });

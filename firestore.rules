@@ -8,7 +8,7 @@ service cloud.firestore {
       return request.auth != null && request.resource.data.uid == request.auth.uid;
     }
     function kita(c) {
-      return c in ['יא 6', 'יא 7', 'יא 9', 'יב 2', 'יב 5', 'יב 9'];
+      return c in ['יא 6', 'יא 7', 'יא 9', 'יב 2', 'יב 5', 'יב 9', 'יא'];
     }
     match /app/{d} {
       allow get: if true;
@@ -30,10 +30,11 @@ service cloud.firestore {
     match /dev/{id} {
       allow read: if asaf() || (request.auth != null && request.auth.uid == id);
       allow create, update: if request.auth != null && request.auth.uid == id
-        && request.resource.data.keys().hasOnly(['tk', 'cl', 'm', 'e', 'r', 'at'])
+        && request.resource.data.keys().hasOnly(['tk', 'cl', 'm', 'e', 'r', 'g', 'at'])
         && request.resource.data.tk is string && request.resource.data.tk.size() > 20 && request.resource.data.tk.size() < 600
         && kita(request.resource.data.cl)
         && request.resource.data.m is bool && request.resource.data.e is bool && request.resource.data.r is bool
+        && request.resource.data.get('g', false) is bool
         && request.resource.data.at == request.time;
       allow delete: if asaf() || (request.auth != null && request.auth.uid == id);
     }
