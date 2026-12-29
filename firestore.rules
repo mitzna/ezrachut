@@ -37,6 +37,18 @@ service cloud.firestore {
         && request.resource.data.at == request.time;
       allow delete: if asaf() || (request.auth != null && request.auth.uid == id);
     }
+    match /stat/{id} {
+      allow read, delete: if asaf();
+      allow create, update: if request.auth != null
+        && request.resource.data.keys().hasOnly(['d', 'cl', 'v', 'n', 'i', 'at'])
+        && request.resource.data.d is string && request.resource.data.d.matches('20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]')
+        && id.matches(request.resource.data.d + '_[a-z0-9]{20}')
+        && kita(request.resource.data.cl)
+        && request.resource.data.v is int && request.resource.data.v > 0 && request.resource.data.v <= 500
+        && request.resource.data.n is map && request.resource.data.n.size() <= 8
+        && request.resource.data.i is map && request.resource.data.i.size() <= 60
+        && request.resource.data.at == request.time;
+    }
     match /out/{id} {
       allow read, write: if asaf();
     }
