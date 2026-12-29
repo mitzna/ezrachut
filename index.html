@@ -193,7 +193,7 @@ N('n5','2026-12-14','N12','ועדת חקירה',7,'הממשלה אישרה וע�
 N('n6','2026-12-14','ynet','4 מינויים',7,'ארגון לביא דורש לבדוק ארבעה מינויים בממשלה','הארגון מבקש לבדוק את הכשירות ואת הקשרים הפוליטיים של המועמדים, ומאיים לפנות לבית המשפט. בכתבה לא מופיעה תגובת הממשלה.','האם שר צריך להיות חופשי למנות אנשים שהוא סומך עליהם?','https://www.ynet.co.il/news/article/rjycbctg7x'),
 N('n2','2026-12-13','N12','8 שרים',9,'שמונה שרים התפטרו מהכנסת, ונשארו שרים','זה החוק הנורווגי: המועמד הבא ברשימה נכנס לכנסת במקום השר. העלות היא כשני מיליון שקל לכל שר.','מה חשוב יותר: שיהיו יותר חברי כנסת פנויים לפקח על הממשלה, או שזה יעלה פחות?','https://www.mako.co.il/news-politics/2026_q4/Article-5bd0cd7915e62a1026.htm')].map(n=>({...n,...NART[n.id]}));
 // הצעות שמחכות לאישור המורה. תלמידים לא רואים אותן
-const SUG=[
+let SUG=[
 {id:'g3',t:'link',art:'sign',big:'מחאה',title:'הנשיא: מחאה היא לגיטימית, אלימות לא',text:'הנשיא הרצוג התייחס לאלימות בהפגנות, ואמר שהקבוצות האלימות לא מייצגות את רוב המוחים.',topic:7,q:'איפה עובר הגבול בין מחאה שמגבילה את השלטון לבין מחאה שפוגעת באחרים?',url:'https://www.president.gov.il/%D7%A0%D7%A9%D7%99%D7%90-%D7%94%D7%9E%D7%93%D7%99%D7%A0%D7%94-%D7%99%D7%A6%D7%97%D7%A7-%D7%94%D7%A8%D7%A6%D7%95%D7%92-%D7%91%D7%94%D7%AA%D7%99%D7%99%D7%97%D7%A1%D7%95%D7%AA-%D7%9C%D7%90%D7%9C%D7%99/',src:'בית הנשיא',note:'דורש רגישות: היו פצועים בהפגנות, גם צעירים.'},
 {id:'g4',t:'vid',title:'איך מחוקקים חוק בכנסת?',text:'סרטון הסבר של כאן: הדרך של הצעת חוק, מרעיון ועד חוק.',topic:9,url:'https://www.youtube.com/watch?v=x1hENaHt9cs',src:'יוטיוב, כאן',note:'סרטון מ-2018. כדאי לצפות לפני שמאשרים.'},
 {id:'g5',t:'vid',title:'למה אין בישראל חוקה?',text:'ערוץ הכנסת, מתוך "מושגי יסוד": חוקה ותפקידם של חוקי היסוד.',topic:11,url:'https://www.youtube.com/watch?v=w12uX93QYbQ',src:'יוטיוב, ערוץ הכנסת',note:'סרטון מ-2012. כדאי לצפות לפני שמאשרים.'}];
@@ -353,7 +353,10 @@ let DV=null,dvb=0;const devs=()=>{if(!LIVE||!F||Date.now()-dvb<2e4)return;dvb=Da
 const ping=()=>GAS[0]==='h'?F.tok().then(t=>fetch(GAS,{method:'POST',body:JSON.stringify({a:'go',t})})).catch(()=>{}):0;
 const cn=c=>c.length===CL.length?'כל הכיתות':c.map(x=>x.replace(' ','')).join(', ');
 const pend=()=>all().flatMap(p=>cms(p).map((a,j)=>({p,a,j}))).filter(x=>!x.a.show);
-const sugs=()=>SUG.filter(p=>!gone.includes(p.id)&&!posts.some(x=>x.from===p.id));
+// הצעות יומיות: נקראות מהקובץ sug.json, ויורדות אחרי 4 ימים
+let sgT=0;const sugL=()=>{if(!LIVE||!adOK||Date.now()-sgT<6e5)return;sgT=Date.now();fetch('sug.json?t='+sgT,{cache:'no-store'}).then(r=>r.ok?r.json():0).then(j=>{if(!Array.isArray(j?.list))return;const n=j.list.filter(p=>p&&/^[\w-]+$/.test(p.id)&&p.title&&url(p.url)&&['link','vid'].includes(p.t));SUG=[...n,...SUG.filter(p=>!n.some(x=>x.id===p.id))];if(onAd()&&!fo&&!/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName))re()}).catch(()=>{sgT=0})};
+const sugP=async(u,f)=>{for(const g of RD){try{const j=await g(u,1);if(j.i)return f(j.i)}catch{}}};
+const sugs=()=>SUG.filter(p=>!(p.d&&days(p.d)<-4)&&!gone.includes(p.id)&&!posts.some(x=>x.from===p.id));
 const th=p=>{const a=!im(p)&&p.t!=='vid'&&pic(p);return`<div class="th" style="background:${a?a[1]:'#111113'}">${im(p)||(a?a[0]:'סרטון')}</div>`};
 const tools=p=>`<div class="tl"><button class="lnk" data-a="ed" data-i="${e(p.id)}">עריכה</button><button class="lnk" data-a="del" data-i="${e(p.id)}">הסרה</button></div>`;
 const row=(p,x)=>`<div class="row"><div><b>${e(p.title||T[p.topic]?.n)}</b><div class="sm">${x||fd(p.date)}, ${cn(p.cl)}</div></div>${tools(p)}</div>`;
@@ -466,8 +469,8 @@ yes(){mark(s.a[s.k],1);A.skip()},no(){mark(s.a[s.k],0);A.skip()},skip(){s.k++;pu
 ty(b){d.t=b.dataset.i;re()},nf(){rs();fo=true;d={t:FT[ak][0],cl:[...CL]};re();scrollTo(0,0)},fx(){rs();fo=false;d={t:d.t,cl:[...CL]};re()},fl(b){flt=b.dataset.i;re()},
 nw(b){const t=b.dataset.i,k=Object.keys(FT).find(x=>FT[x].includes(t));rs();fo=true;d={t,cl:b.dataset.c?[b.dataset.c]:[...CL],...(['lesson'].includes(t)?{date:iso(new Date())}:{})};set('draft',d);const h='#admin-'+k;if(location.hash===h){re();scrollTo(0,0)}else location.hash=h},
 ed(b){rs();const p=all().find(x=>x.id===b.dataset.i);d={...p,edit:p.id,cl:[...p.cl]};fo=true;re();scrollTo(0,0)},
-un(){undo?.();undo=null;said='';re()},okS(b){const p=SUG.find(x=>x.id===b.dataset.i),{src,note,id,...o}=p;const n={...o,id:'p'+Date.now(),from:id,cl:[...CL],date:iso(new Date())};posts.unshift(n);set('posts',posts);pin=n.id;set('pin',pin);say('הפוסט עלה לראש הפיד.');re()},
-edS(b){const{src,note,id,...o}=SUG.find(x=>x.id===b.dataset.i);rs();d={...o,from:id,cl:[...CL]};fo=true;re();scrollTo(0,0)},
+un(){undo?.();undo=null;said='';re()},okS(b){const p=SUG.find(x=>x.id===b.dataset.i),{note,id,d:_,...o}=p;const n={...o,id:'p'+Date.now(),from:id,cl:[...CL],date:iso(new Date())};posts.unshift(n);set('posts',posts);pin=n.id;set('pin',pin);say('הפוסט עלה לראש הפיד.');re();if(!n.pic&&n.t==='link')sugP(n.url,i=>{const q=posts.find(x=>x.id===n.id);if(q&&!q.pic&&!q.img){q.pic=i;set('posts',posts);if(onAd()&&!fo)re()}})},
+edS(b){const{note,id,d:_,...o}=SUG.find(x=>x.id===b.dataset.i);rs();if(o.t==='link')sugP(o.url,i=>{if(d.from===id&&!d.pic)d.pic=i;else{const q=posts.find(x=>x.from===id);if(q&&!q.pic&&!q.img){q.pic=i;set('posts',posts)}}});d={...o,from:id,cl:[...CL]};fo=true;re();scrollTo(0,0)},
 pin(b){pin=b.dataset.i;set('pin',pin);re()},
 sh(b){const a=ans[b.dataset.i][+b.dataset.j];if(LIVE)return F.show(a.id,!a.show).catch(bad);a.show=!a.show;set('ans',ans);re()},
 like(b,on){const x=b.closest('.ig'),i=x.dataset.p,h=likes.includes(i);if(on&&h)return;likes=h?likes.filter(k=>k!==i):[...likes,i];set('likes',likes);x.querySelector('.hb').setAttribute('aria-pressed',!h);if(LIVE){LC[i]=Math.max(0,(LC[i]||0)+(h?-1:1));F?.like(i,cls,!h).catch(()=>{})}x.querySelector('.hn').textContent=lc(i,!h);},
@@ -529,6 +532,6 @@ let psd=0;if(LIVE&&'serviceWorker'in navigator)navigator.serviceWorker.addEventL
 if(LIVE){const x=document.createElement('script');x.src='fb.js?3';x.onload=()=>{F=window.FB;F.start({
  content(c,cache){if(!c&&cache)return;const j=JSON.stringify(c||{});if(ready&&(j===conJ||pt))return;conJ=j;c=c||{};posts=c.posts||[];gone=c.gone||[];pin=c.pin||'';room=c.room||{};ph=c.ph||{};pics();const o=adOK;adOK=false;SHR.forEach(k=>set(k,{posts,gone,pin,room,ph}[k]));adOK=o;if(!cache)ready=true;sched();fresh()},
  pub(c,cache){if(!c&&cache)return;pubC=c||{};if(!cache||!pubJ)pubJ=JSON.stringify(pubC);if(!adOK){mix();fresh()}},
- user(u,a){user=u;adOK=a;own=[];if(!a)mix();if(onAd())route();sched();if(!psd){psd=1;psync()}},own(l){own=l;mix();fresh()},every(l,cache){if(!cache)every(l)},err(){}});if(V.querySelector('.ig'))hearts()};x.onerror=()=>{if(onAd()){user=null;route()}};document.head.append(x)}
+ user(u,a){user=u;adOK=a;own=[];sugL();if(!a)mix();if(onAd())route();sched();if(!psd){psd=1;psync()}},own(l){own=l;mix();fresh()},every(l,cache){if(!cache)every(l)},err(){}});if(V.querySelector('.ig'))hearts()};x.onerror=()=>{if(onAd()){user=null;route()}};document.head.append(x)}
 addEventListener('hashchange',route);$('hm').onclick=()=>{if(['','#home'].includes(location.hash))scrollTo({top:0,behavior:'smooth'})};route();land();
 }</script></body></html>
